@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Técnica Tecnológica</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div id="loader-global"><div class="medalla-loader"></div></div>
+<div id="toast-contenedor"></div>
+
+<!-- ============================================================
+     PANTALLA DE LOGIN (código / QR / acceso docente)
+     ============================================================ -->
+<div id="pantalla-login" class="pantalla-login hidden">
+  <div class="login-card">
+    <div id="login-mascota" style="margin:0 auto 0.75rem;width:84px;"></div>
+    <h1 class="login-nombre-academia" id="config-academia-nombre">Robótica</h1>
+    <p class="login-lema">Inténtalo, aprende y supera cada desafío.</p>
+
+    <form id="form-codigo">
+      <div class="login-campo-codigo">
+        <input type="text" id="input-codigo" placeholder="TU CÓDIGO" autocomplete="off">
+      </div>
+      <p class="login-error" id="login-error"></p>
+      <div class="login-acciones">
+        <button type="submit" class="btn btn-primario" id="btn-ingresar-codigo">
+          <i class="fa-solid fa-right-to-bracket"></i> ¡Vamos a comenzar!
+        </button>
+      </div>
+    </form>
+
+    <div class="login-divisor">o</div>
+
+    <div id="qr-contenedor" class="qr-contenedor hidden"><div id="lector-qr"></div></div>
+    <button class="btn btn-secundario" id="btn-escanear-qr" style="width:100%;">
+      <i class="fa-solid fa-qrcode"></i> Escanear mi código QR
+    </button>
+
+    <p class="login-admin-link">
+      ¿Eres el profesor(a)? <button id="btn-acceso-docente">Ingresar como docente</button>
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================
+     SHELL DE LA APLICACIÓN (sidebar + contenido)
+     ============================================================ -->
+<div id="app-shell" class="app-shell hidden">
+
+  <button class="btn btn-icono sidebar-toggle-movil" id="btn-menu-movil"><i class="fa-solid fa-bars"></i></button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-marca">
+      <!--<div class="medalla medalla-sm"><span>z </span></div>-->
+      <h1 id="config-academia-nombre-sidebar">Robótica</h1>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+    <div class="sidebar-pie">
+      <button class="btn btn-fantasma" id="btn-cerrar-sesion"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
+    </div>
+  </aside>
+
+  <main class="contenido" id="contenido"></main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/mascota.js"></script>
+<script src="js/sonido.js"></script>
+<script src="js/logros.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/student.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

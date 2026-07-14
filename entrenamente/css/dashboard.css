@@ -1,0 +1,150 @@
+/* ============================================================
+   DASHBOARD — layout general, tarjetas de evaluación y práctica
+   ============================================================ */
+
+.app-shell { display: flex; min-height: 100vh; }
+
+/* ---------------- Barra lateral ---------------- */
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0;
+  background: var(--white);
+  border-right: 2px solid var(--border);
+  display: flex; flex-direction: column;
+  padding: 1.5rem 1rem;
+  position: sticky; top: 0; height: 100vh;
+  transition: transform var(--transition);
+  z-index: 500;
+}
+.sidebar-marca { display: flex; align-items: center; gap: 0.7rem; padding: 0 0.5rem 1.6rem; }
+.sidebar-marca .medalla { width: 42px; height: 42px; }
+.sidebar-marca .medalla span { font-size: 0.85rem; }
+.sidebar-marca .medalla::after { display: none; }
+.sidebar-marca h1 { font-size: 2rem; color: var(--purple-dark); }
+
+.sidebar-nav { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; overflow-y: auto; }
+.sidebar-nav button {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.75rem 0.95rem; border-radius: var(--radius-sm);
+  background: transparent; color: var(--muted); font-weight: 700; font-size: 0.92rem;
+  font-family: var(--font-display);
+  text-align: left; width: 100%;
+  transition: background var(--transition), color var(--transition);
+}
+.sidebar-nav button i { width: 18px; text-align: center; }
+.sidebar-nav button:hover { background: var(--purple-soft); color: var(--purple); }
+.sidebar-nav button.activo { background: var(--purple); color: #fff; }
+
+.sidebar-pie { padding-top: 1rem; border-top: 2px solid var(--border); display: flex; flex-direction: column; gap: 0.4rem; }
+
+.sidebar-toggle-movil { display: none; position: fixed; top: 1rem; left: 1rem; z-index: 600; }
+
+/* ---------------- Contenido principal ---------------- */
+.contenido { flex: 1; min-width: 0; padding: 1.75rem 2rem 3rem; }
+.contenido-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 1rem; }
+.contenido-header h2 { font-size: 1.6rem; color: var(--purple-dark); }
+
+.seccion { animation: seccion-in 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes seccion-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------------- Rejilla de tarjetas resumen ---------------- */
+.rejilla-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; margin-bottom: 1.75rem; }
+.tarjeta-resumen { display: flex; align-items: center; gap: 1rem; }
+.tarjeta-resumen .icono {
+  width: 48px; height: 48px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--purple-soft); color: var(--purple); font-size: 1.2rem;
+}
+.tarjeta-resumen .valor { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--ink); }
+.tarjeta-resumen .etiqueta { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+
+/* ---------------- Bienvenida estudiante ---------------- */
+.bienvenida-estudiante { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+.bienvenida-estudiante h2 { font-size: 1.8rem; margin-bottom: 0.25rem; color: var(--purple-dark); }
+
+/* ---------------- Tarjetas de evaluación ---------------- */
+.rejilla-evaluaciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.25rem; }
+.tarjeta-evaluacion {
+  cursor: pointer; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.tarjeta-evaluacion:hover { transform: translateY(-4px) rotate(-0.5deg); box-shadow: var(--shadow-lift); }
+.tarjeta-evaluacion h3 { font-size: 1rem; }
+.tarjeta-evaluacion p { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+/* ---------------- Práctica de evaluación (preguntas con imagen) ---------------- */
+.pregunta-evaluacion { max-width: 640px; margin: 0 auto; position: relative; overflow: visible; }
+.pregunta-evaluacion .num { color: var(--purple); font-weight: 700; font-family: var(--font-display); font-size: 0.9rem; }
+.pregunta-evaluacion h3 { font-size: 1.3rem; margin: 0.6rem 0 1.2rem; }
+
+/* Barra de tiempo por pregunta, estilo juego de trivia */
+.temporizador-barra { width: 100%; height: 8px; border-radius: 999px; background: var(--purple-soft); overflow: hidden; margin-bottom: 1rem; }
+.temporizador-barra__relleno { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--lime), var(--gold), var(--pink)); width: 100%; }
+.temporizador-barra__relleno.corriendo { transition: width linear; }
+.imagen-pregunta { border-radius: var(--radius-md); overflow: hidden; margin-bottom: 1.2rem; border: 2px solid var(--border); max-height: 260px; }
+.imagen-pregunta img { width: 100%; object-fit: contain; max-height: 260px; }
+
+.opciones-evaluacion { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.opciones-evaluacion.una-columna { grid-template-columns: 1fr; }
+.opcion-evaluacion {
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  padding: 1rem; border-radius: var(--radius-md);
+  border: 3px solid var(--border); background: var(--white);
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+.opcion-evaluacion:hover { border-color: var(--purple); transform: translateY(-2px); }
+.opcion-evaluacion.seleccionada { border-color: var(--purple); background: var(--purple-soft); }
+.opcion-evaluacion img { border-radius: var(--radius-sm); max-height: 130px; object-fit: contain; }
+.opcion-evaluacion .letra {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--border); font-weight: 700; font-family: var(--font-display); font-size: 0.85rem;
+}
+.opcion-evaluacion.seleccionada .letra { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+.evaluacion-nav { display: flex; justify-content: space-between; margin-top: 2rem; }
+.evaluacion-progreso-puntos { display: flex; gap: 0.35rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.evaluacion-progreso-puntos span { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+.evaluacion-progreso-puntos span.actual { background: var(--purple); width: 26px; border-radius: 6px; }
+.evaluacion-progreso-puntos span.respondida { background: var(--lime); }
+
+.resultado-evaluacion { text-align: center; padding: 2rem 1rem; }
+.resultado-evaluacion .nota-grande { font-family: var(--font-display); font-size: 4rem; color: var(--purple); }
+.resultado-evaluacion .medalla-grande { width: 120px; height: 120px; margin: 0 auto 1rem; }
+.resultado-evaluacion .medalla-grande span { font-size: 2rem; }
+
+/* ---------------- Tablas ---------------- */
+.tabla-wrap { overflow-x: auto; }
+table.tabla-datos { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table.tabla-datos th {
+  text-align: left; padding: 0.9rem 1rem; color: var(--muted);
+  font-weight: 700; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em;
+  border-bottom: 2px solid var(--border); font-family: var(--font-display);
+}
+table.tabla-datos td { padding: 0.9rem 1rem; border-bottom: 2px solid var(--border); }
+table.tabla-datos tr:last-child td { border-bottom: none; }
+table.tabla-datos tr:hover td { background: var(--purple-soft); }
+.codigo-mono { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.03em; color: var(--purple); }
+
+.tabla-toolbar { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.1rem; align-items: center; }
+.tabla-toolbar input, .tabla-toolbar select { min-width: 160px; }
+
+.paginacion { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; font-size: 0.88rem; font-weight: 700; }
+.paginacion button { padding: 0.45rem 0.9rem; }
+
+/* ---------------- Charts / reportes ---------------- */
+.rejilla-graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
+.contenedor-grafico { position: relative; height: 280px; }
+
+/* Subida de imagen local (docente) */
+.subida-imagen { display: flex; align-items: center; gap: 0.8rem; }
+.vista-previa-imagen { width: 56px; height: 56px; border-radius: var(--radius-sm); object-fit: cover; border: 2px solid var(--border); background: var(--bg); }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 900px) {
+  .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); box-shadow: var(--shadow-lift); }
+  .sidebar.abierta { transform: translateX(0); }
+  .sidebar-toggle-movil { display: flex; }
+  .contenido { padding: 5rem 1.25rem 3rem; }
+  .opciones-evaluacion { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,319 @@
+/* ============================================================
+   ENTRENAMENTE — ESTILOS BASE Y TOKENS DE DISEÑO
+   ------------------------------------------------------------
+   Dirección visual: "gimnasio de práctica". Se inspira en la
+   estética de la referencia (morado + blanco, bloques de color
+   limpios) pero la vuelve más lúdica para niños de primaria:
+   formas muy redondeadas, colores saturados de "premio" (morado,
+   lima, naranja, coral, oro), tipografía redonda y amigable, y
+   un motivo de MEDALLA como firma visual para logros y progreso.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  /* Color */
+  --bg: #F5F3FF;
+  --purple: #6C4FF2;
+  --purple-dark: #4E36C7;
+  --purple-soft: rgba(108, 79, 242, 0.12);
+  --lime: #7ED957;
+  --lime-soft: rgba(126, 217, 87, 0.16);
+  --orange: #FF9F45;
+  --orange-soft: rgba(255, 159, 69, 0.16);
+  --pink: #FF6B9D;
+  --pink-soft: rgba(255, 107, 157, 0.14);
+  --gold: #FFC93C;
+  --gold-soft: rgba(255, 201, 60, 0.18);
+  --white: #FFFFFF;
+  --ink: #2B2350;
+  --muted: #8A82B8;
+  --border: rgba(43, 35, 80, 0.09);
+  --shadow-soft: 0 10px 26px rgba(76, 60, 160, 0.12);
+  --shadow-lift: 0 18px 42px rgba(76, 60, 160, 0.20);
+
+  --font-display: 'Fredoka', 'Nunito', sans-serif;
+  --font-body: 'Nunito', -apple-system, sans-serif;
+  --font-mono: 'Nunito', monospace;
+
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 30px;
+  --sidebar-w: 250px;
+  --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 8% 6%, var(--pink-soft), transparent 40%),
+    radial-gradient(circle at 94% 12%, var(--lime-soft), transparent 38%),
+    radial-gradient(circle at 50% 100%, var(--purple-soft), transparent 45%);
+}
+
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--gold-soft); }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: var(--purple-soft); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+
+.hidden { display: none !important; }
+
+/* ---------------- Loader global ---------------- */
+#loader-global {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg);
+  transition: opacity var(--transition), visibility var(--transition);
+}
+#loader-global.oculto { opacity: 0; visibility: hidden; pointer-events: none; }
+.medalla-loader {
+  width: 68px; height: 68px; border-radius: 50%;
+  border: 6px solid var(--purple-soft);
+  border-top-color: var(--purple);
+  animation: girar 800ms linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------------- Botones ---------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 600; font-size: 0.95rem;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.btn:active { transform: scale(0.96); }
+.btn-primario {
+  background: var(--purple); color: #fff;
+  box-shadow: 0 8px 20px rgba(108,79,242,0.35);
+}
+.btn-primario:hover { background: var(--purple-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(108,79,242,0.42); }
+.btn-secundario { background: var(--white); color: var(--purple); border: 2px solid var(--purple-soft); }
+.btn-secundario:hover { border-color: var(--purple); }
+.btn-fantasma { background: transparent; color: var(--muted); }
+.btn-fantasma:hover { color: var(--purple); }
+.btn-peligro { background: var(--pink-soft); color: #C43D6C; }
+.btn-peligro:hover { background: var(--pink); color: #fff; }
+.btn-icono { padding: 0.65rem; border-radius: 50%; background: var(--white); border: 2px solid var(--border); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------------- Tarjetas ---------------- */
+.card {
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem;
+}
+
+/* ---------------- Motivo firma: MEDALLA ---------------- */
+.medalla {
+  position: relative;
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 32% 26%, #FFF7E0, var(--gold));
+  box-shadow: var(--shadow-soft);
+  flex-shrink: 0;
+}
+.medalla::after {
+  content: '';
+  position: absolute; top: 92%; left: 50%; transform: translateX(-50%);
+  width: 26px; height: 34px;
+  background: linear-gradient(180deg, var(--purple), var(--pink));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  z-index: -1;
+}
+.medalla span { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: #8A5A00; }
+.medalla.medalla-sm { width: 46px; height: 46px; }
+.medalla.medalla-sm span { font-size: 0.85rem; }
+.medalla.medalla-plata { background: radial-gradient(circle at 32% 26%, #fff, #C7CEDB); }
+.medalla.medalla-bronce { background: radial-gradient(circle at 32% 26%, #FBDFC0, #D08A4E); }
+.medalla.medalla-pendiente { background: var(--purple-soft); box-shadow: none; }
+.medalla.medalla-pendiente::after { display: none; }
+.medalla.medalla-pendiente span { color: var(--muted); }
+
+/* Anillo circular de progreso */
+.anillo-progreso { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.anillo-progreso svg { transform: rotate(-90deg); }
+.anillo-progreso .valor { position: absolute; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--purple); }
+
+/* ---------------- Insignias de estado ---------------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.35rem 0.8rem; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700; font-family: var(--font-display);
+}
+.badge-activo { background: var(--lime-soft); color: #2E7D32; }
+.badge-inactivo { background: var(--pink-soft); color: #C43D6C; }
+.badge-curso { background: var(--purple-soft); color: var(--purple); }
+
+/* ---------------- Barra de progreso ---------------- */
+.barra-progreso { width: 100%; height: 14px; border-radius: 999px; background: var(--purple-soft); overflow: hidden; }
+.barra-progreso__relleno {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--lime), var(--gold));
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------- Toasts ---------------- */
+#toast-contenedor {
+  position: fixed; top: 1.25rem; right: 1.25rem; z-index: 10000;
+  display: flex; flex-direction: column; gap: 0.6rem; max-width: min(360px, 90vw);
+}
+.toast {
+  display: flex; align-items: flex-start; gap: 0.7rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-left: 5px solid var(--purple);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lift);
+  font-size: 0.9rem; font-weight: 600;
+  animation: entrar-toast 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.toast.exito { border-left-color: var(--lime); }
+.toast.error { border-left-color: var(--pink); }
+@keyframes entrar-toast { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+.toast.saliendo { animation: salir-toast 200ms ease forwards; }
+@keyframes salir-toast { to { opacity: 0; transform: translateX(24px); } }
+
+/* ---------------- Modal ---------------- */
+.modal-fondo {
+  position: fixed; inset: 0; background: rgba(43, 35, 80, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9000; padding: 1rem;
+}
+.modal {
+  background: var(--white); border: 2px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lift);
+  width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  padding: 1.9rem;
+  animation: modal-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* ---------------- Formularios ---------------- */
+.campo { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+.campo label { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+.campo input, .campo select, .campo textarea {
+  background: #FAFAFF; border: 2px solid var(--border);
+  border-radius: var(--radius-sm); padding: 0.75rem 0.95rem;
+  font-size: 0.95rem; transition: border-color var(--transition);
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--purple); }
+
+/* ---------------- Utilidades ---------------- */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: 0.5rem; } .gap-2 { gap: 1rem; } .gap-3 { gap: 1.5rem; }
+.text-muted { color: var(--muted); }
+.grid { display: grid; }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ============================================================
+   MASCOTA "CHISPA" — personaje propio en HTML/CSS
+   ============================================================ */
+.mascota{
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+
+    /* Ajusta el tamaño según necesites */
+    width: 180px;
+    height: 180px;
+
+    background: url("ikon.png") center center no-repeat;
+    background-size: contain;
+}
+
+/* Ocultar todas las piezas de la mascota hecha en CSS */
+.mascota-punta,
+.mascota-cuerpo,
+.mascota-cinta,
+.mascota-ojo,
+.mascota-mejilla,
+.mascota-boca,
+.mascota-brazo{
+    display:none !important;
+}
+
+/* Animación de rebote para mantener el efecto */
+.mascota{
+    animation: mascota-rebote 2.6s ease-in-out infinite;
+}
+
+/* Estado campeón */
+.mascota--campeon{
+    animation: mascota-salto 650ms ease-in-out infinite;
+}
+
+/* Estado ánimo (sin cambios visuales) */
+.mascota--animo{
+    animation: mascota-rebote 6s ease-in-out infinite;
+}
+
+@keyframes mascota-rebote{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-2%);}
+}
+
+@keyframes mascota-salto{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-3%) rotate(-1deg);}
+}
+/* ============================================================
+   CONFETI — celebración al responder bien / terminar con buena nota
+   ============================================================ */
+.confeti-particula {
+  position: absolute; top: 15%; width: 9px; height: 9px; border-radius: 2px;
+  animation: confeti-caida var(--dur, 900ms) ease-out forwards;
+  pointer-events: none;
+}
+@keyframes confeti-caida {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx, 0), 160px) rotate(420deg); }
+}
+
+/* ============================================================
+   ANIMACIONES ESTILO JUEGO DE TRIVIA (feedback inmediato)
+   ============================================================ */
+@keyframes sacudida {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+.opcion-evaluacion.correcta { border-color: var(--lime) !important; background: var(--lime-soft) !important; }
+.opcion-evaluacion.correcta .letra { background: var(--lime) !important; border-color: var(--lime) !important; color: #16532B !important; }
+.opcion-evaluacion.incorrecta { border-color: var(--pink) !important; background: var(--pink-soft) !important; animation: sacudida 420ms ease; }
+.opcion-evaluacion.incorrecta .letra { background: var(--pink) !important; border-color: var(--pink) !important; color: #fff !important; }
+.opcion-evaluacion.atenuada { opacity: 0.45; }
+
+@keyframes pregunta-entra {
+  from { opacity: 0; transform: translateX(28px) scale(0.98); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+.pregunta-evaluacion.jugando { animation: pregunta-entra 320ms cubic-bezier(0.22, 1, 0.36, 1); }
