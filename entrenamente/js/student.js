@@ -40,6 +40,19 @@ const ESTUDIANTE = (() => {
     return ((partes[0] || '?')[0] + (partes[1] ? partes[1][0] : '')).toUpperCase();
   }
 
+  // Vuelve a pedir al backend la fila del estudiante (incluye sus notas)
+  // y actualiza tanto la copia en memoria (`datos`) como la sesión
+  // guardada, para que las pantallas siempre muestren la info más reciente.
+  async function refrescarDatos() {
+    try {
+      const actualizado = await API.llamar('loginEstudiante', { codigo: datos['Código'] }, { sinCache: true });
+      datos = actualizado;
+      AUTH.guardarSesion({ rol: 'estudiante', datos });
+    } catch (err) {
+      // Si falla el refresco, seguimos mostrando los últimos datos conocidos.
+    }
+  }
+
   function notasDelEstudiante() {
     const notas = [];
     for (let i = 1; i <= 10; i++) {
@@ -52,6 +65,7 @@ const ESTUDIANTE = (() => {
   // ---------------- INICIO ----------------
   async function renderInicio(cont) {
     UI.mostrarCargando(cont);
+    await refrescarDatos();
     const evaluaciones = await API.llamar('listarEvaluaciones', { curso: datos['Curso'], trimestre: datos['Trimestre'] });
     const notas = notasDelEstudiante();
     const promedio = datos['Promedio'] || 0;
@@ -98,6 +112,7 @@ const ESTUDIANTE = (() => {
   // ---------------- EVALUACIONES DISPONIBLES ----------------
   async function renderEvaluaciones(cont) {
     UI.mostrarCargando(cont);
+    await refrescarDatos();
     const evaluaciones = await API.llamar('listarEvaluaciones', { curso: datos['Curso'], trimestre: datos['Trimestre'] }, { sinCache: true });
     const notas = notasDelEstudiante();
     const notaPorNumero = Object.fromEntries(notas.map(n => [n.numero, n.nota]));
@@ -123,7 +138,9 @@ const ESTUDIANTE = (() => {
   }
 
   // ---------------- MI PROGRESO ----------------
-  function renderProgreso(cont) {
+  async function renderProgreso(cont) {
+    UI.mostrarCargando(cont);
+    await refrescarDatos();
     const notas = notasDelEstudiante();
     cont.innerHTML = `
       <div class="seccion">
